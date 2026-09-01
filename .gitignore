@@ -1,0 +1,35 @@
+# LaTeX build artifacts (scoped to docs/ so the LTspice .log in simulation/ stays tracked)
+docs/*.aux
+docs/*.log
+docs/*.out
+docs/*.toc
+docs/*.synctex.gz
+docs/*.fls
+docs/*.fdb_latexmk
+docs/*.bbl
+docs/*.blg
+docs/*.nav
+docs/*.snm
+docs/*.vrb
+
+# LTspice backups
+*.bak
+*~
+
+# KiCad backups/locks
+*-backups/
+fp-info-cache
+*.kicad_pcb-bak
+*.kicad_sch-bak
+_autosave-*
+*.lck
+
+# COMSOL (working file is large and not needed for reproducibility;
+# the exported STEP + documented setup in docs/ capture what matters)
+*.mph
+*.mph.status
+*.mph.lock
+
+# OS
+.DS_Store
+Thumbs.db
