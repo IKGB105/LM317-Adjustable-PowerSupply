@@ -1,0 +1,3 @@
+# LTspice schematics are detected as "AGS Script"; keep them out of the language stats
+*.asc linguist-detectable=false
+*.asy linguist-detectable=false
