@@ -1,0 +1,7 @@
+(version 1)
+
+# U1 (LM317, TO-220) is bolted to HS1 by design, so its body and pads sit inside the heatsink courtyard.
+(rule "U1 mounted on HS1"
+  (constraint courtyard_clearance)
+  (condition "(A.Reference == 'HS1' && B.Reference == 'U1') || (A.Reference == 'U1' && B.Reference == 'HS1')")
+  (severity ignore))

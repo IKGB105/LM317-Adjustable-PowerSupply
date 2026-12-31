@@ -129,7 +129,7 @@
 	(footprint "Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal"
 		(layer "F.Cu")
 		(uuid "062167e4-cd7e-4119-861a-7b2ff9580d52")
-		(at 118.02 52)
+		(at 118.02 53)
 		(descr "Diode, DO-41_SOD81 series, Axial, Horizontal, pin pitch=10.16mm, length*diameter=5.2*2.7mm^2, https://www.diodes.com/assets/Package-Files/DO-41-Plastic.pdf")
 		(tags "Diode DO-41_SOD81 series Axial Horizontal pin pitch 10.16mm  length 5.2mm diameter 2.7mm")
 		(property "Reference" "D2"
@@ -1838,7 +1838,7 @@
 	(footprint "Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal"
 		(layer "F.Cu")
 		(uuid "6978322c-a257-4830-a763-571098c2a4be")
-		(at 93.02 52)
+		(at 93.02 53)
 		(descr "Diode, DO-41_SOD81 series, Axial, Horizontal, pin pitch=10.16mm, length*diameter=5.2*2.7mm^2, https://www.diodes.com/assets/Package-Files/DO-41-Plastic.pdf")
 		(tags "Diode DO-41_SOD81 series Axial Horizontal pin pitch 10.16mm  length 5.2mm diameter 2.7mm")
 		(property "Reference" "D1"
@@ -3569,7 +3569,7 @@
 	)
 	(segment
 		(start 114.91 55.11)
-		(end 118.02 52)
+		(end 118.02 53)
 		(width 1)
 		(layer "B.Cu")
 		(net "Net-(D1-A)")
@@ -3632,7 +3632,7 @@
 		(uuid "8e4b80e9-bfc4-4672-88a6-b4cd624adb3c")
 	)
 	(segment
-		(start 103.18 52)
+		(start 103.18 53)
 		(end 105.18 50)
 		(width 1)
 		(layer "B.Cu")
@@ -3760,7 +3760,7 @@
 		(uuid "3dbafeaf-7b98-4782-b78c-ab20ef23fe5f")
 	)
 	(segment
-		(start 128.18 52)
+		(start 128.18 53)
 		(end 134.1 52)
 		(width 1)
 		(layer "B.Cu")
@@ -4000,7 +4000,7 @@
 		(uuid "111bd38a-4a53-4eee-bb9a-89d4f9f821d0")
 	)
 	(segment
-		(start 93.02 52)
+		(start 93.02 53)
 		(end 87.1 52)
 		(width 1)
 		(layer "B.Cu")
@@ -4017,7 +4017,7 @@
 	)
 	(segment
 		(start 99.02 46)
-		(end 93.02 52)
+		(end 93.02 53)
 		(width 1)
 		(layer "B.Cu")
 		(net "Net-(12Vin1-Pin_2)")

@@ -1,3 +1,12 @@
+<p align="center">
+  <img src="docs/figures/banner.jpg" alt="LM317-Adjustable-PowerSupply" width="100%">
+</p>
+
+<p align="center">
+  <a href="https://github.com/IKGB105/LM317-Adjustable-PowerSupply/actions/workflows/kicad-checks.yml"><img src="https://github.com/IKGB105/LM317-Adjustable-PowerSupply/actions/workflows/kicad-checks.yml/badge.svg" alt="KiCad ERC/DRC"></a>
+  <img src="https://img.shields.io/badge/KiCad-10.0-314cb0" alt="KiCad 10">
+</p>
+
 # Adjustable LM317 Power Supply
 
 Adjustable power supply based on the LM317 (simulated as LT317A in LTspice), documented as an honest engineering logbook: every result is marked as calculated, simulated, or pending — no invented placeholders.
@@ -10,7 +19,7 @@ Adjustable power supply based on the LM317 (simulated as LT317A in LTspice), doc
 <table>
 <tr>
 <td><img src="simulation/figures/ltspice_schematic.png" width="280" alt="LTspice schematic"><br><sub>LTspice — schematic</sub></td>
-<td><img src="docs/figures/pcb_3d.png" width="280" alt="KiCad PCB 3D render"><br><sub>KiCad — PCB 3D render</sub></td>
+<td><img src="docs/figures/render_3d.png" width="280" alt="KiCad PCB 3D render"><br><sub>KiCad — raytraced 3D render</sub></td>
 <td><img src="fem/figures/warmup_mid.png" width="280" alt="COMSOL thermal simulation result"><br><sub>COMSOL — thermal result</sub></td>
 </tr>
 </table>
@@ -29,7 +38,8 @@ Design target: I_max = 500 mA (a bench power supply, not derived from a specific
 ```
 docs/         LaTeX document (fuente_lm317.tex) + LM317 datasheet + figures
 simulation/   LTspice project: schematic (.asc), results (.raw), and log
-pcb/          KiCad project (ADJUSTABLE_PS_LM317) — schematic + PCB, ERC/DRC clean
+pcb/          KiCad project (ADJUSTABLE_PS_LM317) — schematic + PCB (+ .kicad_dru rule for U1 on HS1)
+fabrication/  Gerbers + drill (zip) and BOM, exported with kicad-cli
 fem/          COMSOL thermal FEM model + exported STEP geometry + figures
 ```
 
@@ -58,7 +68,29 @@ Exact steady-state output voltages for all 21 sweep points are parsed directly f
 
 ## PCB (KiCad)
 
-Real hardware schematic in [`pcb/ADJUSTABLE_PS_LM317/`](pcb/ADJUSTABLE_PS_LM317/) — uses a real 3-terminal potentiometer wired as a rheostat (not the T-network above, which was a SPICE modeling artifact for a 3-terminal pot). ERC and DRC both clean (`kicad-cli sch erc` / `kicad-cli pcb drc`). Not intended for fabrication — feeds directly into the COMSOL thermal validation below.
+Real hardware schematic in [`pcb/ADJUSTABLE_PS_LM317/`](pcb/ADJUSTABLE_PS_LM317/) — uses a real 3-terminal potentiometer wired as a rheostat (not the T-network above, which was a SPICE modeling artifact for a 3-terminal pot). ERC and DRC are clean (`kicad-cli sch erc` / `kicad-cli pcb drc --schematic-parity`) and checked by CI on every push. Not intended for fabrication — feeds directly into the COMSOL thermal validation below.
+
+**Review fix (Dec 2026).** An earlier version of this README said ERC and DRC were clean, but they weren't. ERC flagged two power nets with no driver, so two `PWR_FLAG`s were added to the schematic. DRC flagged D1 and D2 inside the heatsink courtyard, so both diodes were moved 1 mm away from HS1 with their tracks dragged along. U1 sitting inside HS1's courtyard is intentional (the TO-220 is bolted to the heatsink), so a project rule in [`ADJUSTABLE_PS_LM317.kicad_dru`](pcb/ADJUSTABLE_PS_LM317/ADJUSTABLE_PS_LM317.kicad_dru) ignores that one pair. Any other part that hits the heatsink is still flagged.
+
+<p align="center">
+  <img src="docs/figures/render_top.png" width="48%" alt="PCB top view">
+  <img src="docs/figures/schematic.svg" width="48%" alt="KiCad schematic">
+</p>
+
+### Fabrication
+
+- [`fabrication/ADJUSTABLE_PS_LM317-gerbers.zip`](fabrication/ADJUSTABLE_PS_LM317-gerbers.zip): Gerbers (copper, mask, paste, silkscreen, edge cuts), Excellon drill files and the Gerber job file.
+- [`fabrication/ADJUSTABLE_PS_LM317-BOM.csv`](fabrication/ADJUSTABLE_PS_LM317-BOM.csv): bill of materials grouped by value.
+
+### Design checks
+
+A GitHub Actions workflow ([`kicad-checks.yml`](.github/workflows/kicad-checks.yml)) runs KiCad 10 ERC and DRC (with schematic parity) on every push. To run the same checks locally:
+
+```sh
+kicad-cli sch erc --severity-error --exit-code-violations pcb/ADJUSTABLE_PS_LM317/ADJUSTABLE_PS_LM317.kicad_sch
+kicad-cli pcb drc --schematic-parity --refill-zones --severity-error --exit-code-violations pcb/ADJUSTABLE_PS_LM317/ADJUSTABLE_PS_LM317.kicad_pcb
+```
+
 
 ## Thermal FEM (COMSOL)
 
